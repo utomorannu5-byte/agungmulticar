@@ -291,6 +291,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Render Running Text (Marquee) 15 Kota Tujuan (2x set untuk infinite loop mulus)
   const routeKeys = Object.keys(routeData);
+
+  // Populate destination dropdown dari routeData (single source of truth)
+  // sehingga opsi dropdown selalu sinkron dengan data master rute
+  function populateDestinationSelect() {
+    destinationSelect.innerHTML = '';
+    routeKeys.forEach((key) => {
+      const item = routeData[key];
+      const option = document.createElement('option');
+      option.value = key;
+      option.textContent = item.name;
+      destinationSelect.appendChild(option);
+    });
+  }
+  populateDestinationSelect();
+
   function buildMarqueeSet() {
     return routeKeys.map((key) => {
       const item = routeData[key];
