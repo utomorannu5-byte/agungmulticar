@@ -163,16 +163,17 @@
             <h2 class="text-sm sm:text-base font-bold text-navy-900">Cek Estimasi Tarif & Pesan Perjalanan</h2>
           </div>
           <!-- Mode Layanan Toggle -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+          <div class="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
             <button type="button" id="modeRegulerBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition">Travel (Per Orang)</button>
             <button type="button" id="modeCarterBtn" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition">Carter (1 Mobil MPV)</button>
+            <button type="button" id="modeDoorBtn" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition">Door-to-Door</button>
           </div>
         </div>
 
         <!-- Form Input Grid -->
         <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
           <!-- Kota Asal (Cianjur) -->
-          <div class="md:col-span-3">
+          <div id="originField" class="md:col-span-3">
             <label for="originInput" class="block text-xs font-semibold text-slate-600 mb-1.5">
               <i class="fa-solid fa-location-dot text-amber-500 mr-1"></i> Titik Keberangkatan
             </label>
@@ -181,7 +182,7 @@
           </div>
 
           <!-- Kota Tujuan (15 Rute Utama) -->
-          <div class="md:col-span-3">
+          <div id="destinationField" class="md:col-span-3">
             <label for="destinationSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">
               <i class="fa-solid fa-flag-checkered text-navy-900 mr-1"></i> Kota Tujuan (15 Rute)
             </label>
@@ -190,7 +191,7 @@
           </div>
 
           <!-- Arah Perjalanan -->
-          <div class="md:col-span-2">
+          <div id="tripTypeField" class="md:col-span-2">
             <label for="tripTypeSelect" class="block text-xs font-semibold text-slate-600 mb-1.5">
               <i class="fa-solid fa-repeat text-amber-500 mr-1"></i> Jenis Perjalanan
             </label>
@@ -198,6 +199,40 @@
               <option value="oneway">Sekali Jalan (Drop)</option>
               <option value="pp">Pulang - Pergi (PP)</option>
             </select>
+          </div>
+
+          <!-- Field Khusus Door-to-Door (muncul hanya saat mode Door-to-Door) -->
+          <div id="doorToDoorFields" class="hidden md:col-span-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="doorOriginCity" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                  <i class="fa-solid fa-city text-amber-500 mr-1"></i> Kota Asal
+                </label>
+                <input type="text" id="doorOriginCity" placeholder="Contoh: Cianjur"
+                       class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+              </div>
+              <div>
+                <label for="doorDestinationCity" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                  <i class="fa-solid fa-flag-checkered text-amber-500 mr-1"></i> Kota Tujuan
+                </label>
+                <input type="text" id="doorDestinationCity" placeholder="Contoh: Jakarta Selatan"
+                       class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+              </div>
+              <div>
+                <label for="doorPickupAddress" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                  <i class="fa-solid fa-location-dot text-amber-500 mr-1"></i> Alamat Penjemputan
+                </label>
+                <input type="text" id="doorPickupAddress" placeholder="Alamat lengkap titik jemput"
+                       class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+              </div>
+              <div>
+                <label for="doorDropAddress" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                  <i class="fa-solid fa-house-chimney text-amber-500 mr-1"></i> Alamat Pengantaran
+                </label>
+                <input type="text" id="doorDropAddress" placeholder="Alamat lengkap titik antar"
+                       class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+              </div>
+            </div>
           </div>
 
           <!-- Tanggal Keberangkatan -->
@@ -226,14 +261,14 @@
 
           <!-- Tombol Submit (Full Row di Mobile, Terintegrasi di Desktop) -->
           <div class="md:col-span-12 pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span class="text-xs text-slate-500">
+            <span id="submitNote" class="text-xs text-slate-500">
               <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
               Tarif yang tampil merupakan estimasi awal. Harga pasti dikonfirmasi langsung oleh admin/driver.
             </span>
             <button type="submit"
                     class="w-full sm:w-auto bg-gradient-to-r from-navy-900 to-navy-800 hover:from-navy-800 hover:to-navy-900 text-amber-400 font-bold text-sm py-3.5 px-7 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 border border-amber-400/30">
-              <i class="fa-solid fa-calculator"></i>
-              <span>Hitung Estimasi Tarif</span>
+              <i id="submitBtnIcon" class="fa-solid fa-calculator"></i>
+              <span id="submitBtnLabel">Hitung Estimasi Tarif</span>
             </button>
           </div>
         </form>
@@ -273,7 +308,7 @@
                 <div>
                   <span class="text-xs font-semibold text-slate-500 block">Estimasi Biaya Perjalanan</span>
                   <div id="resTotalPrice" class="text-2xl sm:text-3xl font-extrabold text-navy-900 my-1">Rp 150.000</div>
-                  <span class="text-[11px] text-slate-500 block">*Estimasi awal (menyesuaikan titik jemput & tol)</span>
+                  <span id="resPriceNote" class="text-[11px] text-slate-500 block">*Estimasi awal (menyesuaikan titik jemput & tol)</span>
                 </div>
 
                 <a id="waBookingLink" href="#" target="_blank"
