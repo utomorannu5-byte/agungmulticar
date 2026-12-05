@@ -163,7 +163,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const bookingForm = document.getElementById('bookingForm');
   const modeRegulerBtn = document.getElementById('modeRegulerBtn');
   const modeCarterBtn = document.getElementById('modeCarterBtn');
+  const modeDoorBtn = document.getElementById('modeDoorBtn');
   const quoteResultPanel = document.getElementById('quoteResultPanel');
+
+  const originField = document.getElementById('originField');
+  const destinationField = document.getElementById('destinationField');
+  const tripTypeField = document.getElementById('tripTypeField');
+  const doorToDoorFields = document.getElementById('doorToDoorFields');
+  const doorOriginCity = document.getElementById('doorOriginCity');
+  const doorPickupAddress = document.getElementById('doorPickupAddress');
+  const doorDestinationCity = document.getElementById('doorDestinationCity');
+  const doorDropAddress = document.getElementById('doorDropAddress');
+
+  const submitBtnLabel = document.getElementById('submitBtnLabel');
+  const submitBtnIcon = document.getElementById('submitBtnIcon');
+  const submitNote = document.getElementById('submitNote');
+  const resPriceNote = document.getElementById('resPriceNote');
 
   const resModeBadge = document.getElementById('resModeBadge');
   const resArmadaBadge = document.getElementById('resArmadaBadge');
@@ -177,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const marqueeTrack = document.getElementById('marqueeTrack');
   const routeCardsGrid = document.getElementById('routeCardsGrid');
 
-  let bookingMode = 'reguler'; // 'reguler' atau 'carter'
+  let bookingMode = 'reguler'; // 'reguler', 'carter', atau 'door'
   const adminPhone = '6281389638499';
 
   function formatRupiah(num) {
@@ -190,22 +205,55 @@ document.addEventListener('DOMContentLoaded', () => {
     return new Date(dateStr + 'T00:00:00').toLocaleDateString('id-ID', options);
   }
 
+  const ACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition';
+  const INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition';
+
+  function updateModeButtons() {
+    [modeRegulerBtn, modeCarterBtn, modeDoorBtn].forEach((btn) => {
+      btn.className = INACTIVE_MODE_CLASS;
+    });
+    const activeBtn = bookingMode === 'reguler'
+      ? modeRegulerBtn
+      : bookingMode === 'carter'
+        ? modeCarterBtn
+        : modeDoorBtn;
+    activeBtn.className = ACTIVE_MODE_CLASS;
+  }
+
+  function toggleFormForMode() {
+    const isDoor = bookingMode === 'door';
+    doorToDoorFields.classList.toggle('hidden', !isDoor);
+    originField.classList.toggle('hidden', isDoor);
+    destinationField.classList.toggle('hidden', isDoor);
+    tripTypeField.classList.toggle('hidden', isDoor);
+
+    submitBtnLabel.textContent = isDoor ? 'Minta Penawaran' : 'Hitung Estimasi Tarif';
+    submitBtnIcon.className = isDoor ? 'fa-brands fa-whatsapp' : 'fa-solid fa-calculator';
+    submitNote.innerHTML = isDoor
+      ? '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Harga, ketersediaan unit, dan opsi sharing trip dikonfirmasi langsung oleh admin.'
+      : '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Tarif yang tampil merupakan estimasi awal. Harga pasti dikonfirmasi langsung oleh admin/driver.';
+  }
+
   function setBookingMode(mode) {
     bookingMode = mode;
-    if (mode === 'reguler') {
-      modeRegulerBtn.className = 'px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition';
-      modeCarterBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition';
-    } else {
-      modeCarterBtn.className = 'px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition';
-      modeRegulerBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition';
-    }
-    if (!quoteResultPanel.classList.contains('hidden')) {
+    updateModeButtons();
+    toggleFormForMode();
+
+    if (mode === 'door') {
+      // Mode Door-to-Door tidak menghitung tarif; sembunyikan harga mode sebelumnya.
+      quoteResultPanel.classList.add('hidden');
+    } else if (!quoteResultPanel.classList.contains('hidden')) {
       calculateQuote();
     }
   }
 
   modeRegulerBtn.addEventListener('click', () => setBookingMode('reguler'));
   modeCarterBtn.addEventListener('click', () => setBookingMode('carter'));
+  modeDoorBtn.addEventListener('click', () => setBookingMode('door'));
+
+  // Pastikan tampilan awal konsisten dengan mode default.
+  updateModeButtons();
+  toggleFormForMode();
 
   function calculateQuote() {
     const destKey = destinationSelect.value;
@@ -251,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resDurationBadge.innerHTML = `<i class="fa-regular fa-clock text-amber-400 mr-1"></i> Estimasi: ${route.duration}`;
     resArmadaBadge.innerHTML = `<i class="fa-solid fa-car-side text-amber-400 mr-1"></i> ${armadaLabel}`;
     resNoteInfo.textContent = `${route.note}${autoSwitchedNote}.`;
+    resPriceNote.textContent = '*Estimasi awal (menyesuaikan titik jemput & tol)';
     resTotalPrice.textContent = formatRupiah(estimatedTotal);
 
     const waMessage =
@@ -268,19 +317,83 @@ document.addEventListener('DOMContentLoaded', () => {
     quoteResultPanel.classList.remove('hidden');
   }
 
+  function submitDoorToDoor() {
+    const originCity = doorOriginCity.value.trim();
+    const pickupAddress = doorPickupAddress.value.trim();
+    const destinationCity = doorDestinationCity.value.trim();
+    const dropAddress = doorDropAddress.value.trim();
+    const formattedDate = formatIndoDate(dateInput.value);
+    const pax = parseInt(paxSelect.value, 10);
+
+    const missing = [
+      [originCity, doorOriginCity, 'Kota asal'],
+      [pickupAddress, doorPickupAddress, 'Alamat penjemputan'],
+      [destinationCity, doorDestinationCity, 'Kota tujuan'],
+      [dropAddress, doorDropAddress, 'Alamat pengantaran'],
+    ].find(([value]) => !value);
+
+    if (missing) {
+      alert(`Mohon lengkapi ${missing[2]} untuk layanan Door-to-Door.`);
+      missing[1].focus();
+      return;
+    }
+
+    resModeBadge.textContent = 'Door-to-Door (Custom Route)';
+    resArmadaBadge.innerHTML = '<i class="fa-solid fa-car-side text-amber-400 mr-1"></i> Armada: dikonfirmasi admin';
+    resDurationBadge.innerHTML = '<i class="fa-regular fa-clock text-amber-400 mr-1"></i> Estimasi: dikonfirmasi admin';
+    resRouteTitle.textContent = `${originCity} → ${destinationCity}`;
+    resSubInfo.textContent = `Tanggal: ${formattedDate} • ${pax} Penumpang • Jemput: ${pickupAddress} • Antar: ${dropAddress}`;
+    resNoteInfo.textContent = 'Harga, ketersediaan unit, dan opsi sharing trip dikonfirmasi langsung oleh admin travel.';
+    resPriceNote.textContent = 'Harga final ditentukan admin travel.';
+    resTotalPrice.textContent = 'Konfirmasi Admin';
+
+    const waMessage =
+      `Halo Agung Multicar Cianjur, saya ingin memesan layanan Door-to-Door:\n` +
+      `• Layanan: Door-to-Door (Custom Route)\n` +
+      `• Kota Asal: ${originCity}\n` +
+      `• Alamat Penjemputan: ${pickupAddress}\n` +
+      `• Kota Tujuan: ${destinationCity}\n` +
+      `• Alamat Pengantaran: ${dropAddress}\n` +
+      `• Tanggal Keberangkatan: ${formattedDate}\n` +
+      `• Jumlah Penumpang: ${pax} Orang\n\n` +
+      `Mohon informasi ketersediaan unit, estimasi tarif, dan opsi sharing trip. Terima kasih!`;
+
+    waBookingLink.href = `https://wa.me/${adminPhone}?text=${encodeURIComponent(waMessage)}`;
+    quoteResultPanel.classList.remove('hidden');
+  }
+
+  function refreshQuote() {
+    if (bookingMode === 'door') {
+      if (!quoteResultPanel.classList.contains('hidden')) {
+        submitDoorToDoor();
+      }
+      return;
+    }
+    calculateQuote();
+  }
+
   bookingForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    calculateQuote();
+    if (bookingMode === 'door') {
+      submitDoorToDoor();
+    } else {
+      calculateQuote();
+    }
   });
 
   // Realtime calculation saat input berubah (tanpa perlu klik submit)
-  destinationSelect.addEventListener('change', calculateQuote);
-  tripTypeSelect.addEventListener('change', calculateQuote);
-  dateInput.addEventListener('change', calculateQuote);
-  paxSelect.addEventListener('change', calculateQuote);
+  destinationSelect.addEventListener('change', refreshQuote);
+  tripTypeSelect.addEventListener('change', refreshQuote);
+  dateInput.addEventListener('change', refreshQuote);
+  paxSelect.addEventListener('change', refreshQuote);
 
   // Fungsi helper saat user klik kota dari Marquee atau Kartu Rute
   function selectDestinationAndScroll(destKey) {
+    if (bookingMode === 'door') {
+      bookingMode = 'reguler';
+      updateModeButtons();
+      toggleFormForMode();
+    }
     destinationSelect.value = destKey;
     calculateQuote();
     const targetEl = document.getElementById('kalkulator-tarif');

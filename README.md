@@ -10,6 +10,7 @@ Demo: https://utomorannu5-byte.github.io/agungmulticar/
 
 - **Halaman utama (Beranda)** dengan banner armada dan kalkulator estimasi tarif
 - **Kalkulator tarif instan** — pilih tujuan, mode Travel/Carter, jenis perjalanan (sekalajalan/PP), tanggal, dan jumlah penumpang; total estimasi muncul otomatis
+- **Layanan Door-to-Door** — mode ketiga dengan rute bebas: kota asal, alamat penjemputan, kota tujuan, dan alamat pengantaran; tidak menghitung tarif otomatis, harga/ketersediaan/sharing trip dikonfirmasi admin via WhatsApp
 - **Konfirmasi via WhatsApp** — tombol mengirim pesan otomatis ke admin dengan detail booking yang sudah terisi
 - **Running text (marquee)** 15 kota tujuan dari Cianjur, klik kota untuk langsung isi dropdown tujuan dan scroll ke kalkulator
 - **Daftar 15 rute & estimasi tarif** — kartu rute dengan foto kota, durasi, dan tarif estimasi
@@ -150,6 +151,14 @@ Menambah rute membutuhkan **3 perubahan** (tidak hanya 1):
 3. **Atribusi foto** — perbarui tabel di `assets/rute/CREDITS.md` dengan penulis, lisensi, dan tautan sumber (wajib untuk lisensi CC BY / CC BY-SA)
 
 Dropdown tujuan di kalkulator akan terupdate otomatis karena diisi dari `routeData` via JavaScript (tidak perlu edit HTML manual).
+
+### Mode Layanan (Travel / Carter / Door-to-Door)
+
+- Toggle mode ada di `#modeRegulerBtn`, `#modeCarterBtn`, `#modeDoorBtn`; state disimpan di variabel `bookingMode` (`'reguler' | 'carter' | 'door'`) pada `assets/js/app.js`.
+- **Door-to-Door** menyembunyikan `#originField`, `#destinationField`, `#tripTypeField` dan menampilkan `#doorToDoorFields` (`#doorOriginCity`, `#doorPickupAddress`, `#doorDestinationCity`, `#doorDropAddress`).
+- Mode Door-to-Door **tidak** memanggil `calculateQuote()`. `submitDoorToDoor()` hanya memvalidasi field (alert + fokus), mengisi panel hasil dengan "Konfirmasi Admin", dan menyusun pesan WhatsApp berisi seluruh detail booking + permintaan ketersediaan, estimasi tarif, dan opsi sharing trip.
+- Tanggal (`#dateInput`) dan penumpang (`#paxSelect`) dipakai bersama ketiga mode.
+- Klik kartu rute atau kota di marquee saat mode Door-to-Door akan otomatis kembali ke mode Travel.
 
 ### Ganti Nomor WhatsApp
 
