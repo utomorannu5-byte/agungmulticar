@@ -32,15 +32,6 @@
     .marquee-wrapper:hover .animate-marquee {
       animation-play-state: paused;
     }
-
-    @keyframes exclamationPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.15); opacity: 0.8; }
-    }
-    .animate-exclamation {
-      display: inline-block;
-      animation: exclamationPulse 2.5s infinite ease-in-out;
-    }
   </style>
   <script>
     tailwind.config = {
@@ -173,11 +164,10 @@
           </div>
           <!-- Mode Layanan Toggle -->
           <div class="inline-flex flex-wrap justify-center gap-1 rounded-xl bg-slate-100 p-1 text-xs font-semibold">
-            <button type="button" id="modeDoorBtn" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 hover:text-emerald-800 transition-colors flex items-center gap-1">
+            <button type="button" id="modeDoorBtn" class="px-3 py-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-200 transition-colors flex items-center gap-1">
               <i class="fa-solid fa-house-chimney"></i>
               Door-to-Door (Antar-jemput)
             </button>
-            <span id="doorExclamation" class="ml-1 text-emerald-500 font-bold text-xs animate-exclamation" title="Layanan Khusus Door-to-Door">!</span>
             <button type="button" id="modeRegulerBtn" class="px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition">Travel (Per Orang)</button>
             <button type="button" id="modeCarterBtn" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition">Carter (1 Mobil MPV)</button>
             

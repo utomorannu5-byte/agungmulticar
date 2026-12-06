@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition';
 
   const DOOR_ACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow-sm transition flex items-center gap-1';
-  const DOOR_INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 hover:text-emerald-800 transition-colors flex items-center gap-1';
+  const DOOR_INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-200 transition-colors flex items-center gap-1';
 
   function updateModeButtons() {
     modeRegulerBtn.className = INACTIVE_MODE_CLASS;
