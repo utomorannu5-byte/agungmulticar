@@ -208,16 +208,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const ACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg bg-navy-900 text-amber-400 shadow-sm transition';
   const INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition';
 
+  const DOOR_ACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow-sm transition flex items-center gap-1';
+  const DOOR_INACTIVE_MODE_CLASS = 'px-3 py-1.5 rounded-lg text-emerald-600 hover:bg-emerald-50 hover:text-emerald-700 border border-transparent hover:border-emerald-200 transition-colors flex items-center gap-1';
+
   function updateModeButtons() {
-    [modeRegulerBtn, modeCarterBtn, modeDoorBtn].forEach((btn) => {
-      btn.className = INACTIVE_MODE_CLASS;
-    });
-    const activeBtn = bookingMode === 'reguler'
-      ? modeRegulerBtn
-      : bookingMode === 'carter'
-        ? modeCarterBtn
-        : modeDoorBtn;
-    activeBtn.className = ACTIVE_MODE_CLASS;
+    modeRegulerBtn.className = INACTIVE_MODE_CLASS;
+    modeCarterBtn.className = INACTIVE_MODE_CLASS;
+    modeDoorBtn.className = DOOR_INACTIVE_MODE_CLASS;
+
+    if (bookingMode === 'reguler') {
+      modeRegulerBtn.className = ACTIVE_MODE_CLASS;
+    } else if (bookingMode === 'carter') {
+      modeCarterBtn.className = ACTIVE_MODE_CLASS;
+    } else if (bookingMode === 'door') {
+      modeDoorBtn.className = DOOR_ACTIVE_MODE_CLASS;
+    }
   }
 
   function toggleFormForMode() {
