@@ -45,6 +45,24 @@
   let bookingMode = 'reguler'; // 'reguler', 'carter', atau 'door'
   const adminPhone = '6281389638499';
 
+  const routeData = {
+    jabodetabek: { name: 'Jabodetabek', duration: '± 2,5 - 4 Jam', note: 'Via Puncak / Jonggol / Tol Jagorawi', image: 'assets/rute/jabodetabek.jpg' },
+    subang: { name: 'Subang', duration: '± 3 - 3,5 Jam', note: 'Via Purwakarta / Lembang', image: 'assets/rute/subang.jpg' },
+    garut: { name: 'Garut', duration: '± 3,5 - 4 Jam', note: 'Via Bandung / Nagreg', image: 'assets/rute/garut.jpg' },
+    tasik: { name: 'Tasikmalaya', duration: '± 4,5 - 5,5 Jam', note: 'Via Jalur Selatan / Limbangan', image: 'assets/rute/tasik.jpg' },
+    indramayu: { name: 'Indramayu', duration: '± 4 - 5 Jam', note: 'Via Tol Cisumdawu / Cipali', image: 'assets/rute/indramayu.jpg' },
+    banjar: { name: 'Banjar', duration: '± 5,5 - 6,5 Jam', note: 'Via Tasikmalaya – Ciamis', image: 'assets/rute/banjar.jpg' },
+    cirebon: { name: 'Cirebon', duration: '± 4,5 - 5,5 Jam', note: 'Via Tol Cisumdawu / Cipali', image: 'assets/rute/cirebon.jpg' },
+    pangandaran: { name: 'Pangandaran', duration: '± 7 - 8 Jam', note: 'Via Banjar – Kalipucang', image: 'assets/rute/pangandaran.jpg' },
+    tegal: { name: 'Tegal', duration: '± 5,5 - 6,5 Jam', note: 'Via Tol Cipali – Pejagan', image: 'assets/rute/tegal.jpg' },
+    cilacap: { name: 'Cilacap', duration: '± 7,5 - 8,5 Jam', note: 'Via Banjar – Majenang', image: 'assets/rute/cilacap.jpg' },
+    banjarnegara: { name: 'Banjarnegara', duration: '± 8,5 - 9,5 Jam', note: 'Via Purwokerto / Purbalingga', image: 'assets/rute/banjarnegara.jpg' },
+    semarang: { name: 'Semarang', duration: '± 7,5 - 8,5 Jam', note: 'Via Tol Trans Jawa', image: 'assets/rute/semarang.jpg' },
+    jogja: { name: 'Jogja (Yogyakarta)', duration: '± 9 - 10,5 Jam', note: 'Via Tol Pejagan / Tol Solo', image: 'assets/rute/jogja.jpg' },
+    surabaya: { name: 'Surabaya', duration: '± 11 - 13 Jam', note: 'Rekomendasi Carter Privat Full Tol Trans Jawa', image: 'assets/rute/surabaya.jpg' },
+    bali: { name: 'Bali', duration: '± 18 - 22 Jam', note: 'Rekomendasi Carter Privat + Penyeberangan Ketapang–Gilimanuk', image: 'assets/rute/bali.jpg' }
+  };
+
   function formatIndoDate(dateStr) {
     if (!dateStr) return '-';
     const options = { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' };
@@ -196,12 +214,12 @@
     }
   });
 
-  // 5. Render 15 Kartu Daftar Rute & Estimasi Tarif
+  // 5. Render 15 Kartu Daftar Rute
   routeCardsGrid.innerHTML = routeKeys.map((key) => {
     const item = routeData[key];
-    const priceLabel = item.regulerAvailable ? 'Mulai Rp ' + item.regulerPrice.toLocaleString('id-ID') + '/org' : 'Carter Mulai Rp ' + item.carterPrice.toLocaleString('id-ID');
 
-    return '<article class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-sm transition hover:border-amber-400/70 hover:shadow-xl"><img src="' + item.image + '" alt="Pemandangan ' + item.name + '" loading="lazy" decoding="async" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"><div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10"></div><div class="relative flex aspect-[4/3] min-h-[250px] flex-col justify-end p-5"><span class="absolute left-5 top-4 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"><i class="fa-regular fa-clock mr-1 text-amber-400"></i>' + item.duration + '</span><div class="flex items-start justify-between gap-2"><h3 class="text-base font-extrabold leading-tight text-white">Cianjur – ' + item.name + '</h3></div><p class="mt-1 text-xs text-slate-300">' + item.note + '</p><div class="mt-3 flex items-center justify-between gap-2 border-t border-white/15 pt-3"><div><span class="block text-[11px] text-slate-400">Estimasi Tarif</span><span class="text-sm font-extrabold text-amber-400">' + priceLabel + '</span></div><button type="button" data-dest="' + key + '" class="select-route-card-btn bg-amber-400 hover:bg-navy-900 text-navy-950 hover:text-amber-400 text-xs font-bold px-3.5 py-2 rounded-xl transition">Pilih Rute</button></div></div></article>';
+
+    return '<article class="group relative overflow-hidden rounded-2xl border border-slate-200 shadow-sm transition hover:shadow-xl"><div class="absolute inset-0 bg-[url(\"' + item.image + '\")] bg-cover bg-center"></div><div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent"></div><div class="relative flex aspect-[4/3] min-h-[250px] flex-col justify-end p-5"><span class="absolute left-5 top-4 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm"><i class="fa-regular fa-clock mr-1 text-amber-400"></i>' + item.duration + '</span><div class="flex items-start justify-between gap-2"><h3 class="text-base font-extrabold leading-tight text-white">Cianjur – ' + item.name + '</h3></div><p class="mt-1 text-xs text-slate-300">' + item.note + '</p><button type="button" data-dest="' + key + '" class="mt-3 w-full bg-amber-400 hover:bg-navy-900 text-navy-950 hover:text-amber-400 text-xs font-bold px-3.5 py-2 rounded-xl transition">Pilih Rute</button></div></article>';
   }).join('');
 
   routeCardsGrid.addEventListener('click', (e) => {
