@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <!-- Konten -->
         <div class="relative p-5 h-full flex flex-col justify-end">
           <h3 class="text-lg sm:text-xl font-extrabold text-white drop-shadow-lg">${item.name}</h3>
-          <p class="text-xs text-amber-300/90 mt-1 drop-shadow">Travel Door-to-Door • Dari Cianjur</p>
+          <p class="text-xs text-amber-300/90 mt-1 drop-shadow">Rute Tujuan • Reguler maupun Door-to-Door</p>
           <button type="button"
                   data-route-key="${key}"
                   class="mt-4 w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-sm py-2.5 px-5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
