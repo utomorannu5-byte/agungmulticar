@@ -260,13 +260,13 @@ document.addEventListener('DOMContentLoaded', () => {
         modeRegulerBtn.classList.add('bg-navy-900', 'text-amber-400', 'shadow-sm');
         if (submitBtnIcon) submitBtnIcon.className = 'fa-brands fa-whatsapp';
         submitBtnLabel && (submitBtnLabel.textContent = 'Kirim Booking via WhatsApp');
-        submitNote && (submitNote.innerHTML = '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Pesan akan dikirim langsung ke admin AMC Trans via WhatsApp.');
+        submitNote && (submitNote.innerHTML = '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Isi data perjalanan; admin akan konfirmasi ketersediaan dan tarif via WhatsApp.');
       } else if (mode === 'carter') {
         modeCarterBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
         modeCarterBtn.classList.add('bg-navy-900', 'text-amber-400', 'shadow-sm');
         if (submitBtnIcon) submitBtnIcon.className = 'fa-brands fa-whatsapp';
         submitBtnLabel && (submitBtnLabel.textContent = 'Kirim Booking via WhatsApp');
-        submitNote && (submitNote.innerHTML = '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Pesan akan dikirim langsung ke admin AMC Trans via WhatsApp.');
+        submitNote && (submitNote.innerHTML = '<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Isi data perjalanan; admin akan konfirmasi ketersediaan dan tarif via WhatsApp.');
       } else if (mode === 'door') {
         modeDoorBtn.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
         modeDoorBtn.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-500');

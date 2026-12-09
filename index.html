@@ -32,6 +32,61 @@
     .marquee-wrapper:hover .animate-marquee {
       animation-play-state: paused;
     }
+
+    /* Pulse halus untuk tombol WhatsApp di navigasi bawah */
+    @keyframes waPulse {
+      0%, 65%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+      72% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 5px rgba(37, 211, 102, 0.3);
+      }
+      86% {
+        transform: scale(1);
+        box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+      }
+    }
+    .wa-pulse {
+      animation: waPulse 4s ease-out infinite;
+    }
+
+    /* Tooltip berkala: muncul singkat setiap 10 detik, 3 kali lalu berhenti */
+    @keyframes waTooltip {
+      0%, 45%, 100% {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      50%, 70% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .wa-tooltip {
+      opacity: 0;
+      animation: waTooltip 10s ease-in-out 3;
+    }
+    .wa-link:hover .wa-tooltip,
+    .wa-link:focus-visible .wa-tooltip {
+      animation: none;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wa-pulse,
+      .wa-tooltip {
+        animation: none;
+      }
+      .wa-tooltip {
+        opacity: 0;
+      }
+      .wa-link:hover .wa-tooltip,
+      .wa-link:focus-visible .wa-tooltip {
+        opacity: 1;
+      }
+    }
   </style>
   <script>
     tailwind.config = {
@@ -147,7 +202,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            <h2 class="text-sm sm:text-base font-bold text-navy-900">Cek Estimasi Tarif & Pesan Perjalanan</h2>
+            <h2 class="text-sm sm:text-base font-bold text-navy-900">Isi Form Booking Perjalanan</h2>
           </div>
           <!-- Mode Layanan Toggle -->
           <div class="inline-flex flex-wrap justify-center gap-1 rounded-xl border border-slate-200 p-1 text-xs font-semibold">
@@ -301,7 +356,7 @@
           <div class="md:col-span-12 pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span id="submitNote" class="text-xs text-slate-500">
               <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
-              Pesan akan dikirim langsung ke admin AMC Trans via WhatsApp.
+              Isi data perjalanan; admin akan konfirmasi ketersediaan dan tarif via WhatsApp.
             </span>
             <button type="submit"
                     class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-600 text-white font-bold text-sm py-3.5 px-7 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 border border-emerald-400/30">
@@ -592,18 +647,26 @@
       </svg>
       <span class="text-[10px] font-bold leading-none">Rute</span>
     </a>
-    <a href="https://wa.me/6281389638499?text=Halo%20Admin%20AMC%20Trans,%20saya%20ingin%20bertanya%20jadwal%20dan%20tarif%20perjalanan." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-emerald-500">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="#25D366" viewBox="0 0 24 24">
-        <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2m0 2a8 8 0 00-8 8c0 1.846.595 3.539 1.56 4.9l.018.022.023.026a9 9 0 002.597 2.6l.026.024.021.021c1.37.952 3.063.952 4.433 0l.021-.021.024-.024a9 9 0 002.6-2.6l.026-.024.022-.026a10 10 0 001.56-4.9c0-4.411-3.589-8-8-8z"/>
-      </svg>
-      <span class="text-[10px] font-bold leading-none">WhatsApp</span>
-    </a>
     <a href="#tentang" class="flex flex-col items-center gap-1 text-slate-300 hover:text-amber-400 transition">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
       </svg>
       <span class="text-[10px] font-bold leading-none">Tentang</span>
     </a>
+    <a href="https://wa.me/6281389638499?text=Halo%20Admin%20AMC%20Trans,%20saya%20ingin%20bertanya%20jadwal%20dan%20tarif%20perjalanan." target="_blank" rel="noopener noreferrer"
+       aria-label="Tanya Admin via WhatsApp"
+       class="wa-link relative flex flex-col items-center gap-1 text-emerald-500">
+      <span class="wa-pulse inline-flex h-5 w-5 items-center justify-center rounded-full">
+        <i class="fa-brands fa-whatsapp text-xl leading-none text-[#25D366]" aria-hidden="true"></i>
+      </span>
+      <span class="text-[10px] font-bold leading-none">WhatsApp</span>
+      <span class="pointer-events-none absolute bottom-full right-0 z-10 mb-2" aria-hidden="true">
+        <span class="wa-tooltip block whitespace-nowrap rounded-lg border border-emerald-400/30 bg-navy-900 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-lg">
+          Butuh bantuan? Chat admin
+        </span>
+      </span>
+    </a>
+    
   </nav>
 
   <!-- SCRIPT INTERAKTIVITAS -->
