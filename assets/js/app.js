@@ -181,6 +181,25 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ============================
+  // 7B. KUOTA KOPER GRATIS (1 PER PENUMPANG)
+  // ============================
+  function updateLuggageQuota() {
+    const paxSelect = document.getElementById('paxSelect');
+    const hint = document.getElementById('luggageQuotaHint');
+    if (!paxSelect || !hint) return;
+    const pax = paxSelect.value;
+    const quotaLabel = pax === '7' ? '7+' : pax;
+    hint.innerHTML = `<i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>Kuota gratis: ${quotaLabel} koper (${quotaLabel} penumpang).`;
+  }
+
+  function initLuggageQuota() {
+    const paxSelect = document.getElementById('paxSelect');
+    if (!paxSelect) return;
+    paxSelect.addEventListener('change', updateLuggageQuota);
+    updateLuggageQuota();
+  }
+
+  // ============================
   // 8. MOBILE MENU TOGGLE
   // ============================
   function initMobileMenu() {
@@ -273,6 +292,19 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================
   // 10. FORM SUBMIT HANDLER
   // ============================
+  function getLuggageInfo() {
+    const countEl = document.getElementById('luggageCount');
+    const noteEl = document.getElementById('luggageNote');
+    const count = countEl ? parseInt(countEl.value, 10) : 1;
+    const note = noteEl ? noteEl.value.trim() : '';
+    const countLabel = count >= 10
+      ? '10+ koper'
+      : count === 1
+        ? '1 koper (gratis)'
+        : `${count} koper`;
+    return note ? `${countLabel}, ${note}` : countLabel;
+  }
+
   function initFormSubmit() {
     if (!bookingForm) return;
 
@@ -311,16 +343,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const routeName = routeData[destination]?.name || destination;
     const tripLabel = tripType === 'pp' ? 'Pulang-Pergi (PP)' : 'Sekali Jalan (Drop)';
     const paxLabel = pax === '7' ? '7+ Orang (2 MPV)' : `${pax} Orang`;
+    const luggage = getLuggageInfo();
 
-    const msg = `Halo Admin AMC Trans,%0A%0A` +
-      `Saya ingin booking:${mode === 'reguler' ? `%0A- Layanan: Travel Reguler (Per Orang)` : `%0A- Layanan: Carter MPV (1 Mobil)`}%0A` +
-      `- Rute: Cianjur → ${routeName}%0A` +
-      `- Jenis: ${tripLabel}%0A` +
-      `- Tanggal: ${formatDateID(date)}%0A` +
-      `- Penumpang: ${paxLabel}%0A%0A` +
+    const msg = `Halo Admin AMC Trans,\n\n` +
+      `Saya ingin booking:${mode === 'reguler' ? `\n- Layanan: Travel Reguler (Per Orang)` : `\n- Layanan: Carter MPV (1 Mobil)`}\n` +
+      `- Rute: Cianjur → ${routeName}\n` +
+      `- Jenis: ${tripLabel}\n` +
+      `- Tanggal: ${formatDateID(date)}\n` +
+      `- Penumpang: ${paxLabel}\n` +
+      `- Bawaan: ${luggage}\n\n` +
       `Mohon info jadwal tersedia, estimasi tarif, dan prosedur pembayaran. Terima kasih.`;
 
-    window.open(`https://wa.me/6281389638499?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/6281389638499?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   function submitDoorToDoor() {
@@ -339,18 +373,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!date) { alert('Isi Tanggal'); document.getElementById('dateInput').focus(); return; }
 
     const paxLabel = pax === '7' ? '7+ Orang (2 MPV)' : `${pax} Orang`;
+    const luggage = getLuggageInfo();
 
-    const msg = `Halo Admin AMC Trans,%0A%0A` +
-      `Saya ingin memesan layanan **Door-to-Door (Antar-Jemput Khusus)**:%0A` +
-      `- Kota Asal: ${originCity}%0A` +
-      `- Alamat Jemput: ${pickupAddr}%0A` +
-      `- Kota Tujuan: ${destCity}%0A` +
-      `- Alamat Antar: ${dropAddr}%0A` +
-      `- Tanggal: ${formatDateID(date)}%0A` +
-      `- Penumpang: ${paxLabel}%0A%0A` +
+    const msg = `Halo Admin AMC Trans,\n\n` +
+      `Saya ingin memesan layanan **Door-to-Door (Antar-Jemput Khusus)**:\n` +
+      `- Kota Asal: ${originCity}\n` +
+      `- Alamat Jemput: ${pickupAddr}\n` +
+      `- Kota Tujuan: ${destCity}\n` +
+      `- Alamat Antar: ${dropAddr}\n` +
+      `- Tanggal: ${formatDateID(date)}\n` +
+      `- Penumpang: ${paxLabel}\n` +
+      `- Bawaan: ${luggage}\n\n` +
       `Mohon info ketersediaan armada, estimasi biaya, dan cara pembayaran. Terima kasih.`;
 
-    window.open(`https://wa.me/6281389638499?text=${msg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/6281389638499?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   }
 
   function formatDateID(iso) {
@@ -367,6 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderRouteCards();
   renderMarquee();
   setDefaultDate();
+  initLuggageQuota();
   initMobileMenu();
   initModeToggle();
   initFormSubmit();

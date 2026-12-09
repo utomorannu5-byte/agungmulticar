@@ -70,7 +70,7 @@
                class="w-10 h-10 rounded-xl object-cover shadow-md group-hover:scale-105 transition">
           <div>
             <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white block leading-none">AMC <span class="text-amber-400">TRANS</span></span>
-            <span class="text-[10px] font-semibold tracking-widest uppercase text-amber-300/80">Travel Door-to-Door</span>
+            <span class="text-[9px] sm:text-[10px] font-semibold tracking-wider sm:tracking-widest uppercase text-amber-300/80 whitespace-nowrap">Travel Door-to-Door</span>
           </div>
         </a>
 
@@ -86,9 +86,10 @@
         <!-- Tombol CTA & Mobile Menu Toggle -->
         <div class="flex items-center gap-3">
           <a href="https://wa.me/6281389638499?text=Halo%20Admin%20AMC%20Trans,%20saya%20ingin%20bertanya%20jadwal%20dan%20tarif%20perjalanan." target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-1 sm:gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-sm font-semibold px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-md sm:rounded-xl shadow-sm transition leading-none whitespace-nowrap">
-            <i class="fa-brands fa-whatsapp text-xs sm:text-base"></i>
-            <span>Tanya Admin</span>
+             aria-label="Tanya Admin via WhatsApp"
+             class="inline-flex items-center justify-center gap-1 sm:gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] sm:text-sm font-semibold w-10 h-10 p-0 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full sm:rounded-xl shadow-sm transition leading-none whitespace-nowrap">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span class="hidden sm:inline">Tanya Admin</span>
           </a>
           <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 transition">
             <i class="fa-solid fa-bars text-xl"></i>
@@ -247,6 +248,53 @@
               <option value="6">6 Orang (1 MPV)</option>
               <option value="7">7+ Orang (2 MPV)</option>
             </select>
+          </div>
+
+          <!-- Bawaan Barang Penumpang -->
+          <div class="md:col-span-12">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:p-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+                  <i class="fa-solid fa-suitcase-rolling text-amber-500"></i>
+                  <span>Bawaan Barang Penumpang</span>
+                </span>
+                <span class="inline-flex items-center gap-1 self-start sm:self-auto text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                  <i class="fa-solid fa-circle-check"></i>
+                  Gratis 1 koper / penumpang
+                </span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                <div class="sm:col-span-4">
+                  <label for="luggageCount" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    <i class="fa-solid fa-suitcase text-amber-500 mr-1"></i> Jumlah Koper
+                  </label>
+                  <select id="luggageCount" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+                    <option value="0">0 Koper</option>
+                    <option value="1" selected>1 Koper (Gratis)</option>
+                    <option value="2">2 Koper</option>
+                    <option value="3">3 Koper</option>
+                    <option value="4">4 Koper</option>
+                    <option value="5">5 Koper</option>
+                    <option value="6">6 Koper</option>
+                    <option value="7">7 Koper</option>
+                    <option value="8">8 Koper</option>
+                    <option value="9">9 Koper</option>
+                    <option value="10">10+ Koper</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-8">
+                  <label for="luggageNote" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                    <i class="fa-solid fa-box text-amber-500 mr-1"></i> Barang Lain (Opsional)
+                  </label>
+                  <input type="text" id="luggageNote" placeholder="Contoh: 1 stroller, 2 tas besar"
+                         class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition">
+                </div>
+              </div>
+              <p id="luggageQuotaHint" class="text-[11px] text-slate-500 mt-2.5">
+                <i class="fa-solid fa-circle-info text-amber-500 mr-1"></i>
+                Kuota gratis: 1 koper (1 penumpang).
+              </p>
+            </div>
           </div>
 
           <!-- Tombol Submit (Full Row di Mobile, Terintegrasi di Desktop) -->
